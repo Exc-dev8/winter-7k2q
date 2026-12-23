@@ -9,7 +9,7 @@ const k=location.hash.slice(1);if(!k)return;
 const ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const key=await crypto.subtle.importKey('raw',ub(k),'AES-GCM',false,['decrypt']);
 const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub('g2_90_Rmxihky4--')},key,ub(document.getElementById('d').textContent.trim()));
-const h=new TextDecoder().decode(pt);document.open();document.write(h);document.close();
+const h=new TextDecoder().decode(pt);const mm=document.getElementById("m");if(mm)mm.remove();document.open();document.write(h);document.close();
 }catch(e){console.error("card",e)}})();
 </script>
 </body></html>
